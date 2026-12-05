@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Candle Cost Calculator: Cost per Candle &amp; Pricing · Candle Lab</title>
-  <meta name="description" content="Free candle cost calculator. Work out what one candle costs to make, including wax, fragrance oil, wick and jar, plus starting wholesale and retail prices.">
+  <meta name="description" content="Free candle cost calculator. Work out what one candle really costs to make, including wax, fragrance oil, wick, jar, your time and waste, plus starting wholesale and retail prices.">
   <link rel="canonical" href="https://bwmannering.github.io/candle-lab-site/candle-cost-calculator.html">
   <meta property="og:title" content="Candle Cost Calculator · Candle Lab">
   <meta property="og:description" content="What one candle costs to make, plus starting wholesale and retail prices.">
   <meta property="og:image" content="https://bwmannering.github.io/candle-lab-site/icon.png">
   <link rel="icon" href="icon.png">
-  <link rel="stylesheet" href="style.css?v=4">
-  <script src="calc.js?v=4" defer></script>
+  <link rel="stylesheet" href="style.css?v=5">
+  <script src="calc.js?v=5" defer></script>
 </head>
 <body data-calc="cost">
   <header>
@@ -67,6 +67,19 @@
           <label for="other">Label, lid, other</label>
           <div class="input-wrap"><input id="other" data-key="other" type="number" inputmode="decimal" min="0" step="any" placeholder="optional"><span class="suffix">$</span></div>
         </div>
+        <div class="card-head" style="margin-top:22px"><span class="stripe cost"></span><h2 class="card-title">Time &amp; waste</h2></div>
+        <div class="field">
+          <label for="minutes">Your time per candle</label>
+          <div class="input-wrap"><input id="minutes" data-key="minutes" type="number" inputmode="decimal" min="0" step="any" placeholder="optional, e.g. 15"><span class="suffix">min</span></div>
+        </div>
+        <div class="field">
+          <label for="hourly">Your hourly rate</label>
+          <div class="input-wrap"><input id="hourly" data-key="hourly" type="number" inputmode="decimal" min="0" step="any" placeholder="optional, e.g. 15"><span class="suffix">$ / hr</span></div>
+        </div>
+        <div class="field">
+          <label for="waste">Waste</label>
+          <div class="input-wrap"><input id="waste" data-key="waste" type="number" inputmode="decimal" min="0" step="any" placeholder="optional, e.g. 5"><span class="suffix">%</span></div>
+        </div>
       </section>
 
       <section class="result-card" aria-live="polite">
@@ -76,6 +89,8 @@
         <div class="row"><span>Wax</span><span id="r-wax">$0.00</span></div>
         <div class="row"><span id="r-oil-label">Fragrance (0.00 oz)</span><span id="r-oil">$0.00</span></div>
         <div class="row"><span>Wick, jar &amp; other</span><span id="r-parts">$0.00</span></div>
+        <div class="row" id="row-waste" hidden><span id="r-waste-label">Waste</span><span id="r-waste">$0.00</span></div>
+        <div class="row" id="row-labor" hidden><span>Your time</span><span id="r-labor">$0.00</span></div>
         <div class="tiles">
           <div class="tile"><div class="tile-label">Wholesale · 2×</div><div class="tile-value" id="r-wholesale">$0.00</div></div>
           <div class="tile"><div class="tile-label">Retail · 3×</div><div class="tile-value gold" id="r-retail">$0.00</div></div>
@@ -83,7 +98,7 @@
       </section>
     </div>
 
-    <p class="hint" style="margin-top:14px">2× and 3× cost are common starting points. Your time and fees aren't included.</p>
+    <p class="hint" style="margin-top:14px">2× and 3× cost are common starting points. Selling fees and shipping aren't included.</p>
 
     <div class="app-cta">
       <img src="icon.png" alt="">
@@ -102,8 +117,14 @@
       <h3>What's the 2× / 3× rule?</h3>
       <p>A common starting point is to charge about <strong>2× your cost</strong> when selling wholesale to shops, and about <strong>3× your cost</strong> for retail (selling directly to customers). It leaves room for your time, fees and profit. Adjust it for your market.</p>
 
+      <h3>Should I include my time?</h3>
+      <p>Yes. Even 10 minutes at $15 an hour adds $2.50 to every candle, which is often more than the wax. If you leave it out, a price that looks profitable can mean you're working for free. Add your time per candle and an hourly rate above.</p>
+
+      <h3>What is the waste percentage?</h3>
+      <p>Test pours, cracked jars, spills and candles that don't pass your quality check all cost money. A waste buffer of 5–10% spreads that across every candle so it doesn't eat your profit.</p>
+
       <h3>What isn't included?</h3>
-      <p>This calculator covers materials. It doesn't include your time, selling fees (Etsy, card readers, market booths), shipping or packaging. Those can add up, so factor them in before you settle on a price.</p>
+      <p>Selling fees (Etsy, card readers, market booths) and shipping to customers. Etsy's fees come to roughly 10% of a sale, so factor those in before you settle on a price.</p>
 
       <h3>How do I find my wax per candle?</h3>
       <p>Use the <a href="candle-wax-calculator.html">wax calculator</a>: enter your jar size and 1 jar, and use the "Wax to melt" number.</p>

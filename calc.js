@@ -55,8 +55,18 @@ const CALCS = {
     const oilOz = waxOz * (num(v.load) / 100);
     const oilCost = oilOz * num(v.oilPriceOz);
     const parts = num(v.wick) + num(v.jar) + num(v.other);
-    const total = waxCost + oilCost + parts;
+    const materials = waxCost + oilCost + parts;
+    // Waste % covers test pours, cracked jars and spills, as a share of materials.
+    const wasteCost = materials * (num(v.waste) / 100);
+    const laborCost = (num(v.minutes) / 60) * num(v.hourly);
+    const total = materials + wasteCost + laborCost;
     setText("r-cost", money(total));
+    setText("r-waste-label", "Waste (" + num(v.waste) + "%)");
+    setText("r-waste", money(wasteCost));
+    setText("r-labor", money(laborCost));
+    const show = (id, on) => { const el = $(id); if (el) el.hidden = !on; };
+    show("row-waste", wasteCost > 0);
+    show("row-labor", laborCost > 0);
     setText("r-wax", money(waxCost));
     setText("r-oil-label", "Fragrance (" + oilOz.toFixed(2) + " oz)");
     setText("r-oil", money(oilCost));

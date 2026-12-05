@@ -250,3 +250,6 @@ table.ref td { white-space: nowrap; }
   box-shadow: 0 2px 10px rgba(31,61,50,0.18);
 }
 .hero .hero-btn.soon { box-shadow: none; border: 1.5px solid var(--gray300); }
+
+/* Keep [hidden] working on elements that set their own display. */
+[hidden] { display: none !important; }
